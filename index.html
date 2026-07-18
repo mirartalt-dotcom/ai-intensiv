@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ИИ-интенсив Манташянц — стратегия</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#221E1A;        /* тёмно-кофейные чернила */
+  --ink-soft:#5C544B;   /* приглушённый текст */
+  --paper:#FDFCFA;      /* бумага */
+  --card:#F5F1EA;       /* тёплая карточка */
+  --apricot:#E07B1F;    /* абрикос — армянский оранжевый */
+  --apricot-deep:#B85E10;
+  --granat:#9E2B33;     /* гранат */
+  --sky:#28497C;        /* флаговый синий, приглушён */
+  --line:#E4DCD0;
+  --ok:#3E7C4F;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  font-family:'Golos Text',system-ui,sans-serif;
+  background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.65;
+}
+.layout{display:grid;grid-template-columns:250px 1fr;max-width:1160px;margin:0 auto}
+/* ---------- НАВИГАЦИЯ ---------- */
+nav{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  padding:36px 20px 36px 24px;border-right:1px solid var(--line);
+}
+.nav-logo{font-family:'Unbounded',sans-serif;font-weight:900;font-size:15px;letter-spacing:.02em;margin-bottom:6px}
+.nav-logo span{color:var(--apricot)}
+.nav-sub{font-size:12px;color:var(--ink-soft);margin-bottom:26px;line-height:1.4}
+nav a{
+  display:block;text-decoration:none;color:var(--ink-soft);
+  font-size:13.5px;font-weight:500;padding:7px 10px;border-radius:8px;
+  border-left:3px solid transparent;margin-bottom:2px;
+}
+nav a:hover{background:var(--card);color:var(--ink)}
+nav a.active{color:var(--apricot-deep);border-left-color:var(--apricot);background:var(--card);font-weight:600}
+nav a:focus-visible,main a:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+/* ---------- ОСНОВА ---------- */
+main{padding:0 48px 90px;min-width:0}
+section{padding-top:64px;scroll-margin-top:20px}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+  color:var(--apricot-deep);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;
+}
+h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(21px,2.6vw,28px);line-height:1.25;margin-bottom:14px}
+h3{font-size:18px;font-weight:800;margin:28px 0 10px}
+p{margin-bottom:14px;max-width:70ch}
+.lead{font-size:18.5px;color:var(--ink-soft)}
+strong{font-weight:800}
+.hl{background:linear-gradient(transparent 62%, #F7CFA2 62%);padding:0 2px}
+/* ---------- ХИРО ---------- */
+.hero{padding:72px 0 30px}
+.hero-meta{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-soft);margin-bottom:26px;display:flex;gap:18px;flex-wrap:wrap}
+.hero-meta b{color:var(--granat)}
+h1{
+  font-family:'Unbounded',sans-serif;font-weight:900;
+  font-size:clamp(30px,5vw,54px);line-height:1.12;letter-spacing:-.01em;margin-bottom:22px;
+}
+h1 .try{color:var(--ink)}
+h1 .can{color:var(--apricot)}
+.hero .lead{font-size:20px;max-width:56ch}
+.hero-facts{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.fact{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px 20px;font-size:14.5px;font-weight:600;
+}
+.fact em{font-family:'JetBrains Mono',monospace;font-style:normal;font-weight:700;color:var(--apricot-deep);display:block;font-size:19px}
+/* ---------- КАРТОЧКИ / ТАБЛИЦЫ ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:18px 0}
+.card.accent{border-left:5px solid var(--apricot)}
+.card.warn{border-left:5px solid var(--granat)}
+.card.good{border-left:5px solid var(--ok)}
+.table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;background:#fff}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);text-align:left;background:var(--card)}
+th,td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b,.num{font-family:'JetBrains Mono',monospace;font-weight:700}
+.money{font-family:'JetBrains Mono',monospace;font-weight:700;white-space:nowrap}
+/* ---------- ДЕЛЁЖ 60 000 ---------- */
+.split{margin:22px 0}
+.split-bar{display:flex;height:64px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.split-bar div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;color:#fff;min-width:0}
+.split-bar .s1{flex:2;background:var(--sky)}
+.split-bar .s2{flex:1;background:var(--granat)}
+.split-bar .s3{flex:1;background:var(--apricot)}
+.split-bar b{font-family:'JetBrains Mono',monospace;font-size:15px}
+.split-bar span{font-size:11.5px;opacity:.92;line-height:1.25}
+.split-cap{font-size:13px;color:var(--ink-soft);margin-top:8px}
+/* ---------- ВОРОНКА ---------- */
+.funnel{list-style:none;margin:24px auto;max-width:640px}
+.funnel li{position:relative;margin:0 auto 8px;border-radius:12px;padding:13px 20px;background:#fff;border:1.5px solid var(--line);text-align:center}
+.funnel li .t{font-weight:800;font-size:15.5px}
+.funnel li .d{font-size:13px;color:var(--ink-soft)}
+.funnel li .n{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--apricot-deep);font-size:13px}
+.funnel .conv{background:none;border:none;padding:2px 0;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-soft)}
+.f1{width:100%}.f2{width:92%}.f3{width:84%}.f4{width:76%}.f5{width:68%}.f6{width:60%}
+.funnel .goal{background:var(--apricot);border-color:var(--apricot);color:#fff}
+.funnel .goal .t,.funnel .goal .n{color:#fff}
+.funnel .goal .d{color:rgba(255,255,255,.9)}
+/* ---------- ПРОГРАММА ---------- */
+.sched{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}
+.slot{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line);background:#fff}
+.slot:last-child{border-bottom:none}
+.slot time{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;padding:13px 16px;color:var(--sky);background:var(--card)}
+.slot .what{padding:13px 18px 13px 16px;font-size:15px}
+.slot .what b{font-size:15.5px}
+.slot.star{background:#FFF6EA}
+.slot.star time{color:var(--apricot-deep)}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;background:var(--apricot);color:#fff;border-radius:20px;padding:2px 10px;margin-left:6px;vertical-align:2px}
+/* ---------- РУБРИКИ / СПИСКИ ---------- */
+ul.clean{list-style:none;margin:10px 0 16px}
+ul.clean li{padding-left:26px;position:relative;margin-bottom:9px;max-width:75ch}
+ul.clean li::before{content:"—";position:absolute;left:2px;color:var(--apricot);font-weight:800}
+ol.steps{margin:10px 0 16px 22px}
+ol.steps li{margin-bottom:9px;max-width:72ch}
+.hook{
+  background:#fff;border:1px dashed var(--apricot);border-radius:12px;
+  padding:10px 16px;margin:8px 0;font-size:15px;font-style:italic;color:var(--ink);
+}
+.rubric{margin:22px 0}
+.rubric h4{font-size:16px;font-weight:800}
+.rubric .freq{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--apricot-deep);margin-bottom:6px}
+/* ---------- ЧЕК-ЛИСТ ---------- */
+.check{list-style:none;margin:14px 0}
+.check li{padding:11px 14px 11px 44px;position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:15px}
+.check li::before{
+  content:"";position:absolute;left:13px;top:13px;width:19px;height:19px;
+  border:2px solid var(--apricot);border-radius:6px;background:#fff;
+}
+.footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
+/* ---------- МОБИЛЬНАЯ ---------- */
+@media (max-width:860px){
+  .layout{display:block}
+  nav{position:sticky;top:0;height:auto;display:flex;gap:6px;overflow-x:auto;
+      padding:10px 14px;background:var(--paper);border-right:none;border-bottom:1px solid var(--line);z-index:50}
+  .nav-logo,.nav-sub{display:none}
+  nav a{white-space:nowrap;border-left:none;border-bottom:2.5px solid transparent;border-radius:8px 8px 0 0;font-size:13px}
+  nav a.active{border-left:none;border-bottom-color:var(--apricot)}
+  main{padding:0 20px 70px}
+  .hero{padding:40px 0 20px}
+  .slot{grid-template-columns:86px 1fr}
+  .split-bar{height:auto;flex-direction:column}
+  .split-bar div{padding:10px 14px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav id="nav">
+  <div class="nav-logo">МАНТАШЯНЦ<span> · ИИ</span></div>
+  <div class="nav-sub">Стратегия ИИ-интенсива<br>v1.0 · 19.07.2026 · для Карины</div>
+  <a href="#mission">Зачем это клубу</a>
+  <a href="#economics">Экономика</a>
+  <a href="#product">Продукт и программа</a>
+  <a href="#audience">Кому продаём</a>
+  <a href="#funnel">Воронка продаж</a>
+  <a href="#content">Контент-машина</a>
+  <a href="#math">Математика охвата</a>
+  <a href="#calendar">Календарь запуска</a>
+  <a href="#upsell">Второй этаж</a>
+  <a href="#roles">Роли</a>
+  <a href="#risks">Риски и решения</a>
+  <a href="#checklist">Чек-лист Карины</a>
+</nav>
+
+<main>
+<!-- ================= ХИРО ================= -->
+<header class="hero" id="top">
+  <div class="hero-meta"><span>Бизнес-клуб «Манташянц»</span><span>Версия 1.0 · 19 июля 2026</span><span><b>Документ к реализации — Карина</b></span></div>
+  <h1><span class="try">Пробуют все.</span><br><span class="can">Умеют — единицы.</span></h1>
+  <p class="lead">Однодневный офлайн-интенсив по ИИ и вайб-кодингу от бизнес-клуба. Каждый месяц 20 предпринимателей уходят с работающим инструментом для своего бизнеса. У армянских предпринимателей есть 2–3 года форы, пока это не стало нормой для всех.</p>
+  <div class="hero-facts">
+    <div class="fact"><em>60 000 ₽</em>билет для нерезидентов</div>
+    <div class="fact"><em>0 ₽</em>для резидентов клуба</div>
+    <div class="fact"><em>20 мест</em>каждый месяц, одна суббота</div>
+    <div class="fact"><em>1,2 млн ₽</em>оборот потока</div>
+  </div>
+</header>
+
+<!-- ================= МИССИЯ ================= -->
+<section id="mission">
+  <div class="eyebrow">Раздел 0</div>
+  <h2>Зачем это клубу</h2>
+  <p class="lead">Главная цель клуба — увеличение экономики армянства через предпринимателей. Интенсив — это работа с <span class="hl">профессиональным капиталом</span> резидентов и их окружения.</p>
+  <p>Предприниматель растёт через три капитала: <strong>финансовый</strong>, <strong>социальный</strong> — его клуб создаёт внутри себя, и <strong>профессиональный</strong> — навыки и команда. Третий капитал до сих пор был без системного продукта клуба. Интенсив закрывает этот пробел.</p>
+  <h3>Почему именно сейчас — окно на 2–3 года</h3>
+  <ul class="clean">
+    <li>«Пробуют» ИИ уже многие: <b class="num">58%</b> малого бизнеса США (U.S.&nbsp;Chamber of Commerce, 2025) и около <b class="num">30%</b> МСП России (НАФИ, 2024).</li>
+    <li>Но по-настоящему внедряют единицы: лишь <b class="num">~7%</b> компаний масштабировали ИИ на весь бизнес (McKinsey, ноябрь 2025). Предпринимателей, владеющих вайб-кодингом, — доли процента.</li>
+    <li>Опрос Артура в чате клуба (25.06.2026) показал то же: из 20 резидентов 13 каждый день пишут нейронке, Claude Code пробовал один, автоматизирует — ноль.</li>
+    <li>Через 2–3 года это станет нормой. Задача клуба — чтобы армянские предприниматели прошли путь раньше рынка и сняли сверхрезультат.</li>
+  </ul>
+  <div class="card accent"><strong>Деньги здесь — не цель, а топливо.</strong> Прибыль потоков оплачивает то, чтобы через интенсив прошло как можно больше армянских предпринимателей — и каждый ушёл с реальным результатом, а не с конспектом. Все решения по продукту мерить об это.</div>
+</section>
+
+<!-- ================= ЭКОНОМИКА ================= -->
+<section id="economics">
+  <div class="eyebrow">Раздел 1</div>
+  <h2>Экономика потока</h2>
+  <p class="lead">Каждый билет за 60 000 ₽ делится на три части:</p>
+  <div class="split">
+    <div class="split-bar">
+      <div class="s1"><b>30 000 ₽</b><span>привлечение + офлайн: площадка, кейтеринг, маркетинг</span></div>
+      <div class="s2"><b>15 000 ₽</b><span>преподавателям</span></div>
+      <div class="s3"><b>15 000 ₽</b><span>клубу за организацию</span></div>
+    </div>
+    <div class="split-cap">На поток из 20 платящих: 600 тыс ₽ — бюджет, 300 тыс ₽ — преподавателям, <strong>300 тыс ₽ — прибыль клуба</strong>.</div>
+  </div>
+  <h3>Куда уходит бюджет 600 тыс ₽</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Статья</th><th>Оценка</th></tr>
+    <tr><td>Площадка на день + кейтеринг на 20+ человек</td><td class="money">120–180 тыс ₽</td></tr>
+    <tr><td>Кураторы практических блоков (2 доп. человека)</td><td class="money">30–50 тыс ₽</td></tr>
+    <tr><td>Съёмка контента (рилсмейкер на день)</td><td class="money">15–30 тыс ₽</td></tr>
+    <tr><td>Маркетинг: посевы в ТГ-каналах предпринимателей, работа ALSO сверх пакета</td><td class="money">350–430 тыс ₽</td></tr>
+  </table></div>
+  <p>Задача-максимум — наполнять поток органикой из Инстаграма клуба и рекомендациями. Тогда неистраченный маркетинговый бюджет превращается в дополнительную прибыль.</p>
+  <div class="card good"><strong>Точка безубыточности: 4–5 платящих участников.</strong> При фиксированных затратах ~200 тыс ₽ риска «сгореть» у модели нет — риск только в скорости набора.</div>
+  <h3>Резиденты и мотивация тренера</h3>
+  <ul class="clean">
+    <li><strong>Резиденты — всегда бесплатно.</strong> На выручку не влияют, добавляют только кейтеринг (3–5 тыс ₽/чел). Рекомендация: квота до 5 резидентских мест на платный поток, чтобы внимания кураторов хватало платящим. Больше желающих — добавляем четвёртого куратора, а не растягиваем группу.</li>
+    <li><strong>Тренеру выгодно.</strong> Его обычная ставка — 60 тыс ₽ за группу. В нашей модели команда преподавателей получает 300 тыс ₽ с потока — в 5 раз больше. Это главный аргумент партнёрства и бесплатного первого потока.</li>
+    <li><strong>Скрытая ценность:</strong> каждый внешний участник — тёплый кандидат в резиденты (360 тыс ₽/год). Даже 2 резидента с потока = +720 тыс ₽/год клубу.</li>
+  </ul>
+</section>
+
+<!-- ================= ПРОДУКТ ================= -->
+<section id="product">
+  <div class="eyebrow">Раздел 2</div>
+  <h2>Продукт: «ИИ-интенсив Манташянц»</h2>
+  <div class="card accent" style="font-size:18px"><strong>Обещание, оно же продаёт:</strong> за один день ты своими руками собираешь работающий ИИ-инструмент для своего бизнеса — без программистов и без единой строчки кода. Не лекция. Ты весь день за компьютером.</div>
+  <p>Принцип Артура, зафиксированный в чате стратегии: <em>«нам не нужны выступления, нам нужно сесть за компьютеры и пройти обучение. Никаких лекций»</em>. Это главное отличие от 99% курсов по ИИ — и главный продающий аргумент.</p>
+
+  <h3>Неделя до интенсива <span class="badge">усиление</span></h3>
+  <ul class="clean">
+    <li>Анкета участника: какой бизнес, какая задача болит, уровень владения ИИ. Задачи из анкет — сырьё для блоков 2 и 3.</li>
+    <li>Чек-лист подготовки: ноутбук, карта для оплаты подписки Claude, доступы к своим сервисам.</li>
+    <li>Телеграм-чат потока: вопросы по установке снимаем до дня, чтобы день не утонул в технике.</li>
+  </ul>
+
+  <h3>Сам день: 6 часов, 4 блока</h3>
+  <div class="sched">
+    <div class="slot"><time>10:00–10:15</time><div class="what"><b>Старт.</b> Правила, цель дня: «каждый уходит с работающим инструментом». Знакомство по кругу: бизнес + задача — это ещё и нетворкинг.</div></div>
+    <div class="slot"><time>10:15–11:35</time><div class="what"><b>Блок 1 · Ознакомительный.</b> Установка Claude и Claude Code с оплатой, подключение MCP и скиллов, первый рабочий диалог.</div></div>
+    <div class="slot"><time>11:35–11:50</time><div class="what">Перерыв, кофе.</div></div>
+    <div class="slot star"><time>11:50–13:10</time><div class="what"><b>Блок 2 · Показательный.</b> Тренер вживую показывает, что умеет вайб-кодинг. <span class="badge">усиление</span> Демо строим не на абстрактных примерах, а на 2–3 реальных задачах из анкет участников — эффект «это же про мой бизнес» несравнимо сильнее.</div></div>
+    <div class="slot"><time>13:10–14:00</time><div class="what"><b>Обед.</b> Нетворкинг за столом — часть ценности продукта.</div></div>
+    <div class="slot"><time>14:00–15:20</time><div class="what"><b>Блок 3 · Формулировка + первые попытки.</b> Каждый формулирует свою задачу (заготовка уже в анкете) и делает первые попытки. Кураторы ходят между участниками — 1 куратор на 6–7 человек.</div></div>
+    <div class="slot"><time>15:20–15:35</time><div class="what">Перерыв, кофе.</div></div>
+    <div class="slot"><time>15:35–16:45</time><div class="what"><b>Блок 4 · Реализация.</b> Каждый доводит свою задачу до работающего результата с помощью кураторов.</div></div>
+    <div class="slot star"><time>16:45–17:15</time><div class="what"><b>Демо + что дальше.</b> <span class="badge">усиление</span> Каждый за минуту показывает результат группе — здесь снимается весь контент и отзывы. Затем «сложная задача на дом» и предложение следующего шага: продукты тренера и Эрнеста, для внешних — резидентство клуба.</div></div>
+  </div>
+
+  <h3>Что участник уносит с собой</h3>
+  <ul class="clean">
+    <li>Установленный, оплаченный, работающий Claude Code на своём ноутбуке.</li>
+    <li>2–3 подключённых скилла под свой бизнес.</li>
+    <li>Одну реально решённую задачу своего бизнеса: сайт, бот, разбор финансов, контент-план.</li>
+    <li>Конспект-шпаргалку со всеми шагами дня.</li>
+    <li>Чат потока с поддержкой кураторов 30 дней.</li>
+    <li>Нетворкинг: 19 предпринимателей за одним столом + вход в орбиту клуба.</li>
+  </ul>
+
+  <h3>Почему это стоит 60 000 ₽ — якоря для продажи</h3>
+  <ul class="clean">
+    <li>Лендинг у агентства: 100–200 тыс ₽ и 3 недели. Здесь — своими руками за вечер, навсегда.</li>
+    <li>Ассистент или SMM-щик: 60–120 тыс ₽ каждый месяц. Инструмент с интенсива работает без зарплаты.</li>
+    <li>Индивидуальная консультация по ИИ: 15–30 тыс ₽/час — без результата «под ключ».</li>
+    <li>Живой кейс: владелец бани из клуба получил готовый сайт за один вечер, ноль программистов.</li>
+  </ul>
+  <div class="card good"><strong>Гарантия:</strong> «Если за день ты не соберёшь работающий инструмент — приходишь на следующий интенсив бесплатно». Сильно повышает конверсию и ничего не стоит при хорошем продукте.</div>
+  <p><strong>Обязательно:</strong> согласие на съёмку в анкете (контент с события — топливо всей воронки) и NPS-опрос вечером + 3–5 видео-отзывов прямо на демо-блоке.</p>
+</section>
+
+<!-- ================= ЦА ================= -->
+<section id="audience">
+  <div class="eyebrow">Раздел 3</div>
+  <h2>Кому продаём</h2>
+  <p class="lead">Платящая аудитория — <strong>предприниматели не из клуба</strong>. Источник: Инстаграм клуба (1,5–2 млн охвата в месяц) + рекомендации резидентов.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Сегмент</th><th>Кто это</th><th>Сообщение для него</th></tr>
+    <tr><td><b>А</b> · «Хочу выйти из операционки»<br><span class="num">~50% продаж</span></td><td>Владелец бизнеса 30–55 лет, оборот от 20 млн ₽/год, всё держится на нём. Пользуется ChatGPT «как поисковиком».</td><td>«Ты платишь людям за то, что ИИ делает за минуты. Один день — и часть операционки уходит навсегда».</td></tr>
+    <tr><td><b>Б</b> · «Дорогой маркетинг»<br><span class="num">~30%</span></td><td>Платит подрядчикам за сайты, контент, тексты — и злится на сроки и счета.</td><td>«Лендинг за вечер. Контент-план за час. Своими руками, без агентства».</td></tr>
+    <tr><td><b>В</b> · «Страх отстать»<br><span class="num">~20%</span></td><td>Успешный предприниматель 40+, чувствует, что мир уехал вперёд. Статусная среда клуба — половина ценности: учиться не стыдно среди своих.</td><td>«Через год будет два типа предпринимателей: те, кто владеет ИИ, и те, кто переплачивает первым».</td></tr>
+  </table></div>
+  <div class="card warn"><strong>Квалификация лида:</strong> владелец или совладелец бизнеса, оборот от 10–20 млн ₽/год, есть конкретная задача. Наёмных специалистов без бизнеса — вежливо в лист ожидания: они размывают состав группы, а нетворкинг — часть продукта за 60 тысяч.</div>
+</section>
+
+<!-- ================= ВОРОНКА ================= -->
+<section id="funnel">
+  <div class="eyebrow">Раздел 4</div>
+  <h2>Воронка продаж</h2>
+  <p class="lead">Путь от рилса до оплаты — шесть шагов. Числа — базовый сценарий на месяц.</p>
+  <ol class="funnel">
+    <li class="f1"><div class="t">Охват</div><div class="d">рилсы клуба + коллабы + посевы</div><div class="n">1,2–1,5 млн в месяц</div></li>
+    <li class="conv">↓ пишут слово «ИИ» в директ</li>
+    <li class="f2"><div class="t">Автоворонка — ТГ-бот</div><div class="d">бот уже оплачен в пакете ALSO · выдаёт лид-магнит и анкету</div><div class="n">400–450 входов</div></li>
+    <li class="conv">↓ заполняют анкету, отсекаем нецелевых</li>
+    <li class="f3"><div class="t">Целевые заявки</div><div class="d">владельцы бизнеса с конкретной задачей</div><div class="n">100–110</div></li>
+    <li class="conv">↓ звонок в течение 24 часов</li>
+    <li class="f4"><div class="t">Звонок Карины / менеджера</div><div class="d">15 минут по скрипту</div><div class="n">80–90 разговоров</div></li>
+    <li class="conv">↓ конверсия звонка ~25%</li>
+    <li class="f5 goal"><div class="t">Оплата 60 000 ₽</div><div class="d">анкета участника + чат потока</div><div class="n">20–22 продажи</div></li>
+    <li class="conv">↓ после интенсива</li>
+    <li class="f6"><div class="t">Второй этаж</div><div class="d">продукты тренера и Эрнеста + резидентство клуба</div></li>
+  </ol>
+  <h3>Лид-магнит</h3>
+  <p>PDF или мини-видео <strong>«5 задач твоего бизнеса, которые ИИ закроет за вечер»</strong> — с реальными примерами: сайт бани, контент-план, разбор P&amp;L. Отдаётся ботом за анкету.</p>
+  <h3>Скрипт звонка — каркас</h3>
+  <ol class="steps">
+    <li>«Какая задача в бизнесе съедает больше всего вашего времени?» — слушать 3 минуты.</li>
+    <li>«На интенсиве вы эту задачу решите своими руками за день. Вот как это было у владельца бани из клуба…» — один кейс, не три.</li>
+    <li>Формат: 20 человек, весь день за компьютером, кураторы, гарантия.</li>
+    <li>Закрытие: «В потоке осталось N мест из 20. Бронирую?»</li>
+  </ol>
+  <p><strong>Дефицит — честный:</strong> мест реально 20, это ограничение формата «1 куратор на 6–7 человек». Так и говорить.</p>
+  <p><strong>Дожим неоплативших:</strong> через 2 дня — видео-отзыв прошлого потока; через 5 дней — «место уходит следующему в листе»; молчит — в рассылку следующего месяца. Не более 3 касаний.</p>
+</section>
+
+<!-- ================= КОНТЕНТ ================= -->
+<section id="content">
+  <div class="eyebrow">Раздел 5</div>
+  <h2>Контент-машина в Инстаграме</h2>
+  <p class="lead">Главный принцип 2026: охват двигают <span class="hl">пересылки и сохранения</span>, а не лайки. Каждый рилс проектируем под вопрос: «перешлёт ли это предприниматель своему партнёру?»</p>
+  <p>В еженедельный отчёт ALSO добавить два столбца: пересылки и сохранения по каждому рилсу. Тест хуков — по идее Артура: на каждый рилс 3 варианта первой фразы, в основную ленту идёт победитель пробного режима.</p>
+
+  <div class="rubric"><h4>Рубрика 1 · «Сделал за вечер» — демо-рилсы</h4><div class="freq">2 в неделю · цель: пересылки + заявки</div>
+    <p>Экран + лицо предпринимателя, реальная задача решается на глазах, 40–60 секунд. Первый готовый сюжет — кейс бани Сурена.</p>
+    <div class="hook">«Владелец бани получил сайт за один вечер. Программистов — ноль»</div>
+    <div class="hook">«Это сделал человек, который месяц назад писал ChatGPT "привет"»</div>
+  </div>
+  <div class="rubric"><h4>Рубрика 2 · «Сколько это стоит без ИИ»</h4><div class="freq">1 в неделю · цель: пересылки</div>
+    <p>Цена подрядчика против «за вечер бесплатно». Продолжение самой охватной механики клуба — контента про деньги.</p>
+    <div class="hook">«Лендинг у агентства — 150 000 ₽ и 3 недели. Вот тот же лендинг за вечер»</div>
+    <div class="hook">«Ты платишь SMM-щику 80 000 ₽ в месяц. Посмотри, что ИИ делает за 2 000»</div>
+  </div>
+  <div class="rubric"><h4>Рубрика 3 · Мнение и спор</h4><div class="freq">1 в неделю · цель: комментарии + пересылки</div>
+    <p>Говорящая голова: Артур, тренер, резиденты-союзники (Армен Амирханян — AI CTO Мосбиржи). Острый защитимый тезис, 20–30 секунд.</p>
+    <div class="hook">«Нанимать программиста в 2026 малому бизнесу — ошибка»</div>
+    <div class="hook">«Курсы по ИИ, где вы слушаете лекцию, — выброшенные деньги. Объясняю»</div>
+  </div>
+  <div class="rubric"><h4>Рубрика 4 · Живые съёмки с интенсива</h4><div class="freq">2–3 рилса после каждого события · цель: доверие + FOMO</div>
+    <p>Узнаваемые предприниматели за ноутбуками, эмоция «я сам сделал», кадры демо-блока. Снимать на каждом событии, начиная с августовского.</p>
+    <div class="hook">«20 предпринимателей. Один день. Каждый ушёл с работающим инструментом. Листай, что они собрали»</div>
+  </div>
+  <div class="rubric"><h4>Рубрика 5 · «Задача недели»</h4><div class="freq">1 в неделю · цель: сохранения</div>
+    <p>Карусель-инструкция: одна задача бизнеса → как её решает ИИ, по шагам. Последний слайд: «Сохрани, чтобы повторить».</p>
+  </div>
+
+  <div class="card accent"><strong>CTA везде одинаковый:</strong> «Напиши слово ИИ в директ — пришлём разбор». Бот подхватывает автоматически.</div>
+
+  <h3>Проверенные цифры для хуков (источники подтверждены)</h3>
+  <ul class="clean">
+    <li>58% малого бизнеса США уже используют генеративный ИИ — U.S. Chamber of Commerce, 2025.</li>
+    <li>В России ИИ применяет ~30% малого и среднего бизнеса — НАФИ, 2024.</li>
+    <li>Только ~7% компаний масштабировали ИИ на весь бизнес — McKinsey, ноябрь 2025.</li>
+    <li>Формула кампании: <strong>«Пробуют все. Умеют — единицы. У тебя есть 2–3 года форы»</strong>.</li>
+    <li>Не использовать цифру «94% бизнеса используют ИИ» (Точка Банк) — смещённая выборка, разнесут в комментариях.</li>
+  </ul>
+
+  <h3>Усилители охвата</h3>
+  <ol class="steps">
+    <li><strong>Коллабы</strong> — совместные публикации с аккаунтами резидентов и участников: рилс выходит от двух аккаунтов сразу, охват складывается бесплатно.</li>
+    <li><strong>Посевы в ТГ-каналах предпринимателей</strong> — из маркетингового бюджета, когда органики не хватает.</li>
+    <li><strong>Сторис-прогрев за 10 дней до потока:</strong> обратный отсчёт мест, опросы, отзывы.</li>
+    <li><strong>Рассылка по своим базам:</strong> ~150 заявок клуба из Инстаграма, чаты прошлых потоков, база тренера и Эрнеста.</li>
+  </ol>
+</section>
+
+<!-- ================= МАТЕМАТИКА ================= -->
+<section id="math">
+  <div class="eyebrow">Раздел 6</div>
+  <h2>Математика охвата</h2>
+  <p class="lead">Опора: у клуба уже 1,5–2 млн охвата в месяц. Текущего охвата достаточно — вопрос в переупаковке под интенсив и дисциплине воронки.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Этап</th><th>Конверсия</th><th>В месяц</th></tr>
+    <tr><td>Целевой охват бизнес-контента</td><td>—</td><td><b>1,2–1,5 млн</b></td></tr>
+    <tr><td>Слово «ИИ» в директ (вход в бот)</td><td class="num">~0,03%</td><td><b>400–450</b></td></tr>
+    <tr><td>Заполнили анкету</td><td class="num">50%</td><td><b>200–220</b></td></tr>
+    <tr><td>Целевые (владельцы бизнеса)</td><td class="num">50%</td><td><b>100–110</b></td></tr>
+    <tr><td>Дошли до звонка</td><td class="num">80%</td><td><b>80–90</b></td></tr>
+    <tr><td><strong>Оплатили 60 000 ₽</strong></td><td class="num">~25%</td><td><b>20–22</b></td></tr>
+  </table></div>
+  <h3>Сценарии</h3>
+  <ul class="clean">
+    <li><strong>Пессимистичный</strong> (вход 0,02%, оплата 15%): органика даёт 8–10 продаж. Добор — посевами (бюджет до 400 тыс/мес), рекомендациями резидентов, базой тренера.</li>
+    <li><strong>Оптимистичный</strong> (после 2–3 потоков, когда работают отзывы): 30+ целевых заявок сверх ёмкости → лист ожидания на месяц вперёд → можно поднимать цену или добавлять второй поток.</li>
+  </ul>
+  <div class="card accent">
+    <strong>Три вывода:</strong>
+    <ol class="steps" style="margin-bottom:0">
+      <li>Охвата хватает уже сейчас — нужна переупаковка, не новые миллионы просмотров.</li>
+      <li>Ключевая метрика недели для Карины — <strong>число заполненных анкет</strong>. План: 50 в неделю.</li>
+      <li>Конверсия звонка — самое чувствительное место. Первые 20 звонков Карина делает лично, записывает выводы, потом передаёт менеджеру со скриптом.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= КАЛЕНДАРЬ ================= -->
+<section id="calendar">
+  <div class="eyebrow">Раздел 7</div>
+  <h2>Календарь запуска</h2>
+  <div class="card warn"><strong>Поток 0 — резидентский, бесплатный. Суббота, скорее всего 8 августа.</strong> В календаре клуба на 8.08 стоит яхта — конфликт закрыть с Анной на этой неделе. Каждый день задержки сдвигает первый платный поток.</div>
+  <h3>Зачем нужен поток 0</h3>
+  <ol class="steps">
+    <li>Обкатать программу — 6 часов, 4 блока — на лояльной аудитории.</li>
+    <li>Снять контент: 3–5 рилсов рубрики 4 и 5+ видео-отзывов узнаваемых резидентов.</li>
+    <li>Дать тренеру и Эрнесту предложить резидентам свои продукты — их мотивация провести бесплатно.</li>
+    <li>Запустить сарафан: каждому резиденту — «приведи знакомого предпринимателя на сентябрьский поток».</li>
+  </ol>
+  <div class="table-wrap"><table>
+    <tr><th>Когда</th><th>Что происходит</th></tr>
+    <tr><td class="money">до 25.07</td><td>Зафиксировать дату потока 0, программу, кураторов. Письменно согласовать с тренером и Эрнестом деление 50/50 и роли</td></tr>
+    <tr><td class="money">28.07–08.08</td><td>ALSO: запуск рубрик 1–3 и 5, настройка бота на слово «ИИ», лид-магнит, анкета, прогрев в сторис</td></tr>
+    <tr><td class="money">8 августа</td><td><strong>Поток 0</strong> — резиденты, бесплатно + съёмка контента</td></tr>
+    <tr><td class="money">10–31.08</td><td>Контент с потока 0, открытие продаж сентябрьского потока, звонки по анкетам</td></tr>
+    <tr><td class="money">сентябрь</td><td><strong>Поток 1</strong> — первый платный (суббота). Далее каждый месяц, фиксированная суббота</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= ВТОРОЙ ЭТАЖ ================= -->
+<section id="upsell">
+  <div class="eyebrow">Раздел 8</div>
+  <h2>Второй этаж воронки — где умножается результат</h2>
+  <p class="lead">После каждого платного потока участнику делаются два предложения.</p>
+  <ol class="steps">
+    <li><strong>Продукты тренера и Эрнеста:</strong> онлайн-курс, индивидуальное сопровождение, интеграция ИИ в компанию под ключ. Их продажи — монетизация команды преподавателей сверх доли с билетов; условия деления с клубом согласовать отдельно.</li>
+    <li><strong>Резидентство клуба — 360 тыс ₽/год.</strong> Участники провели день в атмосфере клуба и познакомились с резидентами. Предложение в финальном блоке + личное касание Карины через неделю. Цель: 1–2 новых резидента с потока.</li>
+  </ol>
+  <div class="card accent">Так интенсив превращается из продукта в <strong>машину рекрутинга резидентов</strong>, которая ещё и платит за себя.</div>
+</section>
+
+<!-- ================= РОЛИ ================= -->
+<section id="roles">
+  <div class="eyebrow">Раздел 9</div>
+  <h2>Роли</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Кто</th><th>Что делает</th></tr>
+    <tr><td><b>Карина</b></td><td>Владелец процесса: площадка, кейтеринг, продажи (первые звонки лично), контроль анкет и бота, лист ожидания, апсейл резидентства</td></tr>
+    <tr><td><b>Тренер</b></td><td>Основной ведущий: программа, блоки 1–2, кураторство, чат поддержки 30 дней</td></tr>
+    <tr><td><b>Эрнест</b></td><td>Помогает тренеру: кураторство на блоках 3–4, связь с резидентами, свои апсейлы</td></tr>
+    <tr><td><b>Артур</b></td><td>Лицо кампании: рилсы-мнения, присутствие на потоках, стратегия. Не операционка</td></tr>
+    <tr><td><b>ALSO</b></td><td>5 рубрик контента, тест 3 хуков, бот-автоворонка, отчёт с пересылками, сохранениями и числом анкет</td></tr>
+    <tr><td><b>Анна</b></td><td>Календарь клуба: закрепить субботу месяца за интенсивом, анонсы резидентам</td></tr>
+    <tr><td><b>Армен Амирханян</b></td><td>Союзник: гость-куратор, рилс-мнение «AI CTO Мосбиржи о том, зачем предпринимателю ИИ» — по договорённости</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= РИСКИ ================= -->
+<section id="risks">
+  <div class="eyebrow">Раздел 10</div>
+  <h2>Риски и открытые вопросы</h2>
+  <ol class="steps">
+    <li><strong>С тренером и Эрнестом всё устно.</strong> Договорённости есть (резидентам бесплатно, внешним 60 тыс, роли), но письменно не зафиксированы: деление 50/50, апсейлы, ежемесячные обязательства. Один разговор + резюме в чат — до 25.07.</li>
+    <li><strong>Дата потока 0:</strong> скорее всего 8 августа, но на эту дату в календаре стоит яхта. Зафиксировать с Анной на этой неделе.</li>
+    <li><strong>Цена 60 000 ₽ не тестировалась.</strong> Смягчение: гарантия «не собрал — придёшь бесплатно», рассрочка на 2 платежа, бонус за решение в день звонка (30 минут с куратором) — а не скидка. Цену не ронять: дешёвый билет портит состав группы.</li>
+    <li><strong>Сарафан резидентов не бесконечен</strong> — со 2–3 потока вес переносится на контент-воронку и посевы (бюджет заложен).</li>
+    <li><strong>Юрлицо и приём платежей:</strong> через кого проходят 1,2 млн/мес, налоги, договор-оферта — Карине проработать до открытия продаж.</li>
+  </ol>
+</section>
+
+<!-- ================= ЧЕК-ЛИСТ ================= -->
+<section id="checklist">
+  <div class="eyebrow">Финал</div>
+  <h2>Чек-лист Карины на первую неделю</h2>
+  <ul class="check">
+    <li>Зафиксировать дату потока 0 (скорее всего 8 августа) и закрыть конфликт с яхтой в календаре</li>
+    <li>Встреча с тренером и Эрнестом: роли, 50/50, апсейлы — резюме письменно в чат</li>
+    <li>Забронировать площадку на поток 0, заказать кейтеринг</li>
+    <li>Передать ALSO раздел «Контент-машина» как ТЗ: 5 рубрик + слово «ИИ» + отчёт по пересылкам, сохранениям и анкетам</li>
+    <li>Настроить бот: слово «ИИ» → лид-магнит → анкета (бот уже оплачен в пакете ALSO)</li>
+    <li>Собрать анкету участника + согласие на съёмку</li>
+    <li>Договориться с рилсмейкером о съёмке потока 0</li>
+    <li>Определить юрлицо для приёма платежей, подготовить оферту</li>
+  </ul>
+  <div class="footer">Бизнес-клуб «Манташянц» · внутренний документ · версия 1.0 от 19.07.2026 · подготовлено для Карины</div>
+</section>
+</main>
+</div>
+
+<script>
+// подсветка активного раздела в навигации
+const links=[...document.querySelectorAll('nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const spy=()=>{
+  let i=secs.length-1;
+  while(i>0 && window.scrollY+140 < secs[i].offsetTop) i--;
+  links.forEach((a,j)=>a.classList.toggle('active',i===j));
+};
+document.addEventListener('scroll',spy,{passive:true});spy();
+</script>
+</body>
+</html>
