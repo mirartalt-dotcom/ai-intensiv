@@ -17,22 +17,21 @@
   }
   *{box-sizing:border-box}
   body{background:var(--bg);color:var(--fg);
-    font:18px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
+    font:18px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
     margin:0;padding:44px 20px 90px;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:760px;margin:0 auto}
+  .wrap{max-width:720px;margin:0 auto}
 
-  h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 14px;letter-spacing:-.025em}
-  .lead{color:var(--muted);font-size:18px;margin-bottom:42px}
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0 0 14px;letter-spacing:-.026em}
+  .lead{color:var(--muted);font-size:18px;margin-bottom:44px}
 
-  h2{font-size:clamp(23px,4vw,30px);line-height:1.2;margin:60px 0 18px;letter-spacing:-.018em}
-  .step{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);
-        letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
-  p{margin:16px 0}
+  h2{font-size:clamp(24px,4.2vw,31px);line-height:1.2;margin:66px 0 8px;letter-spacing:-.018em}
+  .sub{color:var(--muted);font-size:17px;margin:0 0 22px}
+  p{margin:15px 0}
   strong{font-weight:650}
-  .big{font-size:21px;line-height:1.55;margin:22px 0}
+  .big{font-size:20px;line-height:1.6}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
-        padding:26px 28px;margin:22px 0;box-shadow:var(--shadow)}
+        padding:24px 27px;margin:20px 0;box-shadow:var(--shadow)}
 
   .out{background:color-mix(in srgb,var(--green) 9%,transparent);
        border:1px solid color-mix(in srgb,var(--green) 30%,transparent);
@@ -41,35 +40,69 @@
 
   .warnbox{background:color-mix(in srgb,var(--amber) 9%,transparent);
        border:1px solid color-mix(in srgb,var(--amber) 32%,transparent);
-       border-radius:16px;padding:24px 28px;margin:24px 0;font-size:18px;line-height:1.6}
+       border-radius:16px;padding:22px 26px;margin:22px 0;font-size:17.5px;line-height:1.62}
   .warnbox b{color:var(--amber)}
 
-  .hour{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  /* цели — списком, не сеткой */
+  .goal{display:flex;gap:16px;align-items:flex-start;margin:18px 0}
+  .goal .num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--accent);
+       color:#fff;display:flex;align-items:center;justify-content:center;
+       font-weight:700;font-size:18px;margin-top:2px}
+  .goal .txt strong{display:block;font-size:19px;margin-bottom:3px}
+  .goal .txt p{margin:0;font-size:16.5px;color:var(--muted);line-height:1.5}
+
+  /* цикл */
+  .cycle{background:var(--card);border:2px solid var(--accent);border-radius:16px;
+         padding:8px 26px 20px;margin:22px 0;box-shadow:var(--shadow)}
+  .cstep{display:flex;gap:15px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+  .cstep:last-child{border-bottom:none}
+  .cstep .cn{flex:0 0 30px;height:30px;border-radius:50%;
+       border:2px solid var(--accent);color:var(--accent);
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .cstep div.ct{font-size:17.5px;line-height:1.45}
+
+  /* расписание */
+  .blk{background:var(--card);border:1px solid var(--line);border-radius:16px;
         padding:24px 26px;margin:18px 0;box-shadow:var(--shadow)}
-  .hour .h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-  .hour .n{font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.08em}
-  .hour h3{margin:0;font-size:22px;letter-spacing:-.015em}
-  .hour p{margin:10px 0 0;font-size:17px}
-  .res{margin-top:16px;padding-top:15px;border-top:1px dashed var(--line);
-       font-size:17px;color:var(--green);font-weight:600}
-  .res span{color:var(--muted);font-weight:400;display:block;font-size:15px;margin-top:4px;font-style:italic}
+  .blk .h{margin-bottom:14px}
+  .blk .n{display:inline-block;font-size:13.5px;font-weight:700;color:#fff;
+       background:var(--accent);border-radius:99px;padding:4px 14px;letter-spacing:.04em;
+       margin-bottom:9px}
+  .blk h3{margin:0;font-size:23px;letter-spacing:-.015em;line-height:1.2}
 
-  .inner{margin:18px 0 0;padding:18px 20px;border-radius:12px}
-  .inner strong.t{display:block;margin-bottom:8px;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
-  .inner p{margin:6px 0;font-size:16.5px}
-  .i-blue{background:color-mix(in srgb,var(--blue) 8%,transparent);
-          border:1px solid color-mix(in srgb,var(--blue) 26%,transparent)}
-  .i-blue strong.t{color:var(--blue)}
-  .i-green{background:color-mix(in srgb,var(--green) 8%,transparent);
-           border:1px solid color-mix(in srgb,var(--green) 26%,transparent)}
-  .i-green strong.t{color:var(--green)}
+  .tline{margin:14px 0 0}
+  .titem{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .titem:last-child{border-bottom:none}
+  .titem .tm{flex:0 0 62px;font-size:14.5px;color:var(--accent);font-weight:700;
+       padding-top:2px;letter-spacing:.02em}
+  .titem .td{font-size:16.5px;line-height:1.5}
+  .titem .td b{font-weight:650}
 
-  ol.plain{padding-left:24px}
-  ol.plain li{margin:12px 0;font-size:17.5px;line-height:1.5}
-  ul.plain{padding-left:22px}
-  ul.plain li{margin:10px 0;font-size:17px;line-height:1.5}
+  .res{margin-top:16px;padding:15px 18px;border-radius:12px;
+       background:color-mix(in srgb,var(--green) 8%,transparent);
+       border:1px solid color-mix(in srgb,var(--green) 26%,transparent);
+       font-size:16.5px;color:var(--green);font-weight:650}
+  .res span{color:var(--muted);font-weight:400;display:block;font-size:15.5px;margin-top:5px;font-style:italic}
+  .hook{margin-top:12px;padding:13px 17px;border-radius:12px;
+       background:color-mix(in srgb,var(--blue) 8%,transparent);
+       border:1px solid color-mix(in srgb,var(--blue) 24%,transparent);
+       font-size:16px;line-height:1.5}
+  .hook b{color:var(--blue);display:block;font-size:13px;letter-spacing:.06em;
+       text-transform:uppercase;margin-bottom:5px}
 
-  footer{margin-top:76px;padding-top:22px;border-top:1px solid var(--line);
+  .brk{text-align:center;color:var(--muted);font-size:16px;margin:16px 0;letter-spacing:.03em}
+
+  ol.plain{padding-left:23px}
+  ol.plain li{margin:12px 0;font-size:17px;line-height:1.5}
+  ul.plain{padding-left:21px}
+  ul.plain li{margin:11px 0;font-size:16.5px;line-height:1.5}
+
+  .kal{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  .kal span{background:color-mix(in srgb,var(--accent) 10%,transparent);
+            border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);
+            border-radius:99px;padding:6px 14px;font-size:15.5px}
+
+  footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);
          color:var(--muted);font-size:15px;line-height:1.6}
 </style>
 </head>
@@ -77,102 +110,162 @@
 <div class="wrap">
 
 <h1>ИИ-интенсив<br>для предпринимателей</h1>
-<p class="lead">Программа занятия: 5 блоков, из каждого человек выходит с готовым результатом.</p>
+<p class="lead">4 часа 30 минут · три блока по 1 часу 15 минут · из каждого блока человек выходит с готовой вещью в руках</p>
 
 <div class="out">
-  <b>Главный принцип.</b><br>
-  Обычно учат так: сначала долгая теория, практика в конце. Человек уходит с конспектом и без результата.<br><br>
-  Мы делаем наоборот — <strong>сначала человек делает, потом объясняем, почему это работает</strong>.
-  Из каждого блока он уносит что-то готовое, что можно показать друзьям.
+  <b>Главное отличие от обычного обучения.</b><br>
+  Обычно: сначала долго рассказывают теорию, практика в самом конце. Человек уходит с записями в тетради и без результата.<br><br>
+  У нас наоборот: <strong>сначала человек делает своими руками, объяснения — потом</strong>.
 </div>
 
-<h2><span class="step">Зачем так</span><br>Что решает эта программа</h2>
+<h2>Что должно получиться</h2>
+<p class="sub">Четыре вещи, ради которых всё затевается</p>
 
 <div class="card">
-  <p class="big" style="margin-top:0">Три вещи, на которых обычно рассыпаются такие занятия:</p>
+  <div class="goal">
+    <div class="num">1</div>
+    <div class="txt"><strong>Человеку интересно</strong>
+    <p>Он делает не учебное задание, а свою настоящую рабочую задачу.</p></div>
+  </div>
+  <div class="goal">
+    <div class="num">2</div>
+    <div class="txt"><strong>Он досидел до конца</strong>
+    <p>Не ушёл после первой части. Каждый блок обрывается на самом интересном.</p></div>
+  </div>
+  <div class="goal">
+    <div class="num">3</div>
+    <div class="txt"><strong>Увидел, сколько всего можно</strong>
+    <p>Понял, что это не только про сайты, а почти про любую работу.</p></div>
+  </div>
+  <div class="goal">
+    <div class="num">4</div>
+    <div class="txt"><strong>Сможет повторить сам</strong>
+    <p>Сделает то, что нужно ему — в своей сфере, без нашей помощи.</p></div>
+  </div>
+</div>
+
+<h2>Чему учим на самом деле</h2>
+<p class="sub">За 4,5 часа нельзя научить всему — у всех разные дела. Поэтому учим одному порядку действий, который работает в любой сфере</p>
+
+<div class="cycle">
+  <div class="cstep"><div class="cn">1</div><div class="ct">Наговорил задачу голосом — своими словами, как думаешь</div></div>
+  <div class="cstep"><div class="cn">2</div><div class="ct">Получил первый вариант</div></div>
+  <div class="cstep"><div class="cn">3</div><div class="ct">Сказал, что не так</div></div>
+  <div class="cstep"><div class="cn">4</div><div class="ct">Получил вариант получше</div></div>
+  <div class="cstep"><div class="cn">5</div><div class="ct">Сохранил, чтобы в следующий раз было сразу хорошо</div></div>
+</div>
+
+<div class="warnbox">
+  <b>Это и есть главное, что человек уносит.</b> Сайт, помощник и ссылка — это просто три раза
+  проделанный один и тот же порядок действий, только на разных задачах.<br><br>
+  Кто его усвоил — потом сам сделает и договор, и рекламу, и отчёт. В любой своей сфере.
+</div>
+
+<h2>До начала — дома</h2>
+
+<div class="warnbox">
+  <b>Готовимся заранее, чтобы не тратить время на месте.</b><br><br>
+  • Ставим программу дома — видео-инструкция на 5 минут<br>
+  • Накануне работает чат, где помогут, если не получилось<br>
+  • Каждый присылает <strong>3 свои настоящие рабочие задачи</strong> — голосовым сообщением<br><br>
+  Кто не успел установить — садится в первый ряд, там будет помощник.
+</div>
+
+<h2>Как проходит день</h2>
+
+<div class="blk">
+  <div class="h"><span class="n">БЛОК 1 · 1 ч 15 мин</span>
+  <h3>Первый результат своими руками</h3></div>
+
+  <div class="tline">
+    <div class="titem"><div class="tm">10 мин</div><div class="td"><b>Показываем финал.</b> Ведущий на большом экране наговаривает задачу голосом — и через пару минут показывает готовый сайт. Люди должны увидеть, куда они идут, до того как пойдут.</div></div>
+    <div class="titem"><div class="tm">10 мин</div><div class="td"><b>Быстрый показ возможностей.</b> По минуте на каждую — не учим, а показываем, сколько всего умеет эта штука.</div></div>
+    <div class="titem"><div class="tm">40 мин</div><div class="td"><b>Каждый делает свою задачу №1.</b> Наговорил голосом — получил результат. Кому нужно доустановить — помогают на месте, а со сцены в это время идут живые примеры и объяснения, короткими кусками.</div></div>
+    <div class="titem"><div class="tm">15 мин</div><div class="td"><b>Скидываем результаты в общий чат.</b> Каждый видит, что получилось у соседа.</div></div>
+  </div>
+
+  <div class="kal">
+    <span>сайт</span><span>разбор договора</span><span>таблица из фотографии</span><span>расшифровка совещания</span>
+    <span>тексты в своём стиле</span><span>разбор конкурента</span><span>презентация</span><span>письма</span>
+  </div>
+
+  <div class="res">Что унёс: свой первый готовый результат<span>«Я наговорил в микрофон — и оно само сделалось»</span></div>
+  <div class="hook"><b>Чем удерживаем на второй блок</b>«То, что вы сейчас сделали — ещё сыровато. После перерыва ваш помощник начнёт делать это заметно лучше».</div>
+</div>
+
+<div class="brk">— перерыв 20 минут —</div>
+
+<div class="blk">
+  <div class="h"><span class="n">БЛОК 2 · 1 ч 15 мин</span>
+  <h3>Свой личный помощник</h3></div>
+
+  <div class="tline">
+    <div class="titem"><div class="tm">20 мин</div><div class="td"><b>Ставим готовые настройки.</b> Мы их написали заранее — все правила безопасной работы уже внутри, человеку не надо их учить.</div></div>
+    <div class="titem"><div class="tm">25 мин</div><div class="td"><b>Настраиваем помощника под своё дело.</b> У каждого получается свой: у стоматолога — под клинику, у ресторатора — под заведение.</div></div>
+    <div class="titem"><div class="tm">15 мин</div><div class="td"><b>Подключаем Телеграм.</b> Помощник оказывается там, где человек и так сидит целый день.</div></div>
+    <div class="titem"><div class="tm">15 мин</div><div class="td"><b>Разбираем задачу из зала</b> на большом экране. И раздаём бумажную шпаргалку — 10 фраз, которые надо просто говорить. Понимать устройство не нужно.</div></div>
+  </div>
+
+  <div class="res">Что унёс: настроенного под себя помощника<span>«Теперь это мой ассистент, а не просто программа»</span></div>
+  <div class="hook"><b>Чем удерживаем на третий блок</b>«А теперь представьте, что это увидят ваши клиенты».</div>
+</div>
+
+<div class="brk">— перерыв 15 минут —</div>
+
+<div class="blk">
+  <div class="h"><span class="n">БЛОК 3 · 1 ч 15 мин</span>
+  <h3>Выкладываем в интернет и учимся жить дальше</h3></div>
+
+  <div class="tline">
+    <div class="titem"><div class="tm">25 мин</div><div class="td"><b>Выкладываем работу в интернет.</b> Получается живая ссылка, которую можно отправить кому угодно.</div></div>
+    <div class="titem"><div class="tm">15 мин</div><div class="td"><b>Только теперь — объяснения.</b> Люди уже трижды всё сделали руками, поэтому теория ложится на опыт: как не сломать себе работу, как заставить проверять за собой.</div></div>
+    <div class="titem"><div class="tm">20 мин</div><div class="td"><b>Показ работ.</b> Три-четыре лучших результата на большом экране, зал голосует. Показать своё перед другими владельцами бизнесов — сильная мотивация.</div></div>
+    <div class="titem"><div class="tm">15 мин</div><div class="td"><b>Главный вывод вслух:</b> «вы не сайты научились делать — вы трижды повторили один и тот же порядок действий. Он работает для всего». И запускаем задание на неделю.</div></div>
+  </div>
+
+  <div class="res">Что унёс: живую ссылку и понимание, что это можно повторить<span>«Моё есть в интернете, и все это видели»</span></div>
+</div>
+
+<h2>Неделя после</h2>
+<p class="sub">Без этого через месяц пользоваться будут двое из двадцати</p>
+
+<div class="card">
+  <p style="margin-top:0" class="big"><strong>7 дней — 7 задач своего бизнеса.</strong> Результаты каждый скидывает в общий чат.
+  Через неделю — короткий созвон на 30 минут, разбираем, у кого что получилось.</p>
+  <p style="margin-bottom:0">Это превращает разовое занятие в привычку. А довольные выпускники приводят следующих.</p>
+</div>
+
+<h2>Приёмы, на которых всё держится</h2>
+
+<div class="card">
   <ul class="plain">
-    <li><strong>Установка съедает половину времени.</strong> Людей много, у каждого своя загвоздка — и всё это до того, как человек увидел хоть какую-то пользу.</li>
-    <li><strong>Теория усыпляет.</strong> Рассказ про модели и настройки отдельным уроком слушать невозможно.</li>
-    <li><strong>Нечего унести.</strong> Человек получил знания, но в руках ничего нет — и через неделю всё забылось.</li>
+    <li><strong>Своя задача вместо учебной.</strong> Учебное задание забудется. Решённая своя проблема — это уже начавшаяся работа.</li>
+    <li><strong>В каждом примере — деньги.</strong> «У подрядчика это 80 тысяч и две недели, здесь — 20 минут». Без цифры это просто фокус, с цифрой — деловое решение.</li>
+    <li><strong>Сразу снять страх.</strong> В самом начале сказать: сломать невозможно, всё отменяется, худшее — попросите переделать. Люди боятся нажимать, и это их тормозит.</li>
+    <li><strong>Общий чат с первой минуты.</strong> Видно чужие результаты, свои показываешь — и чат остаётся жить после занятия.</li>
+    <li><strong>Каждому — своя первая фраза.</strong> Готовим заранее под его дело, чтобы человек не завис на «а что мне попросить-то».</li>
   </ul>
-  <p style="margin-bottom:0">Программа построена так, чтобы закрыть все три.</p>
 </div>
 
-<h2><span class="step">Программа</span><br>5 блоков</h2>
-
-<div class="hour" style="border:2px solid var(--amber)">
-  <div class="h"><span class="n" style="color:var(--amber)">ПЕРВЫЕ 1,5 ЧАСА</span><h3>Установка под мотивацию</h3></div>
-  <p>Полтора часа уйдёт на то, чтобы поставить программы каждому и разобраться с проблемами по отдельности. Это время не убрать — но его можно <strong>заполнить</strong>.</p>
-  <p><strong>Пока идёт установка — в зале говорят.</strong> Кейсы, живые истории, «что этим вообще можно сделать». Человек ковыряется в настройках, но слушает и понимает, ради чего он тут сидит.</p>
-
-  <div class="inner i-blue">
-    <strong class="t">Кто что делает</strong>
-    <p><strong>Ведущие</strong> — рассказывают, ставят, подходят к каждому, чинят технику.</p>
-    <p><strong>Практики подключаются точечно</strong> — выходят, когда есть что рассказать из своего опыта. Не ведут весь блок, а подкидывают живые примеры.</p>
-    <p style="margin-bottom:0"><strong>Кейсы — только реальные:</strong> что построили сами, сколько это сэкономило, что стало возможно.</p>
-  </div>
-
-  <div class="inner i-green">
-    <strong class="t">Сюда же — вся техническая теория</strong>
-    <p>Какие есть модели, какая мощнее, когда включать сильную, а когда попроще, за что платишь.</p>
-    <p style="margin-bottom:0">Отдельным уроком это слушать невозможно — усыпляет. А здесь у человека руки заняты настройками, уши свободны. <strong>Скучная часть перестаёт быть скучной, потому что заполняет ожидание.</strong></p>
-  </div>
-
-  <div class="res">✓ У всех всё работает + человек понимает, зачем ему это<span>Не «мы полтора часа мучились», а «мне за это время объяснили, ради чего»</span></div>
-</div>
-
-<div class="hour">
-  <div class="h"><span class="n">БЛОК 2</span><h3>Наговорил голосом — получил сайт</h3></div>
-  <p>Никакой теории. Создали папку, зажали кнопку записи, надиктовали свою реальную рабочую задачу — длинно и сумбурно, как думается. ИИ сделал.</p>
-  <p>Это ключевой момент всего интенсива: человек убеждается, что <strong>не нужно уметь программировать и не нужно красиво формулировать</strong>. Достаточно рассказать словами.</p>
-  <div class="res">✓ Готовый сайт или документ<span>«Я наговорил в микрофон — и у меня появился сайт»</span></div>
-</div>
-
-<div class="hour">
-  <div class="h"><span class="n">БЛОК 3</span><h3>Свой личный помощник</h3></div>
-  <p>Ставим готовый набор настроек — он запоминается навсегда и работает во всех будущих задачах. Внутри уже прописаны все правила безопасной работы, человеку не нужно их учить.</p>
-  <p>Плюс подключаем Телеграм — чтобы помощник работал с тем, чем человек пользуется каждый день.</p>
-  <div class="res">✓ Настроенный помощник под свою работу<span>«У меня теперь свой ассистент, а не просто чат»</span></div>
-</div>
-
-<div class="hour">
-  <div class="h"><span class="n">БЛОК 4</span><h3>Свой сервер и ссылка в интернете</h3></div>
-  <p>Подключаем сервер и доступ ко всем нейросетям сразу. Выкладываем то, что человек сделал во втором блоке.</p>
-  <div class="res">✓ Живая ссылка<span>«Моё существует в интернете, я могу скинуть это кому угодно»</span></div>
-</div>
-
-<div class="hour">
-  <div class="h"><span class="n">БЛОК 5</span><h3>Теперь объясняем, почему так</h3></div>
-  <p>Люди уже трижды всё сделали руками — теперь теория ложится на опыт, а не в пустоту. Разбираем то, что понятно только после практики: как не сломать себе проект, как заставить ИИ проверять свою работу, как обсуждать с ним план до начала работы.</p>
-  <p>И развилка: кому нравится быстро — один путь, кому важно понимать механику — второй, с отдельным блоком от практика.</p>
-  <div class="res">✓ Каждый выбрал свой стиль работы</div>
-</div>
-
-<h2><span class="step">Итог</span><br>С чем человек уходит</h2>
-
-<div class="out">
-  <b>Четыре вещи в руках, а не в конспекте:</b><br><br>
-  1. Работающий инструмент на своём компьютере<br>
-  2. Готовый сайт или документ, сделанный голосом<br>
-  3. Настроенный под себя помощник<br>
-  4. Живая ссылка в интернете, которую можно показать<br><br>
-  И главное — <strong>понимание, что он может это повторить сам</strong>.
-</div>
-
-<h2><span class="step">Организация</span><br>Что нужно подготовить</h2>
+<h2>Что подготовить</h2>
 
 <div class="card">
   <ol class="plain">
-    <li><strong>Подписка на ИИ.</strong> Берём сразу полноценную — на слабой человек упрётся в ограничения в первый же час и решит, что инструмент не работает.</li>
-    <li><strong>Готовый набор настроек написать заранее.</strong> На нём держится третий блок — без него человеку пришлось бы всё настраивать руками.</li>
-    <li><strong>Блок с сервером — самый рискованный.</strong> Это место, где чаще всего что-то не запускается. Нужен запасной вариант, если у части группы не выйдет.</li>
-    <li><strong>Помощники в зале.</strong> В первые полтора часа нужны люди, которые ходят и чинят технику, пока ведущий говорит.</li>
-    <li><strong>Кейсы набрать с запасом.</strong> Примерно на полтора часа, но подавать кусками по 5–7 минут — между подходами к людям. Сплошной доклад не сработает, внимание рваное.</li>
+    <li><strong>Помощники в зале.</strong> Ходят и чинят технику, пока ведущий говорит. Занятие не должно останавливаться из-за одного человека.</li>
+    <li><strong>Написать готовые настройки заранее.</strong> На них держится второй блок.</li>
+    <li><strong>Полная подписка, не урезанная.</strong> На слабой человек упрётся в ограничения в первый же час и решит, что штука не работает.</li>
+    <li><strong>Запасной способ выложить в интернет.</strong> Это место, где чаще всего что-то не запускается.</li>
+    <li><strong>Примеры и первые фразы собрать заранее.</strong> Подавать кусками по 5–7 минут — длинный доклад люди не выдержат.</li>
   </ol>
 </div>
 
+<div class="warnbox">
+  <b>Чего нельзя делать.</b> Нельзя пытаться показать всё подробно — люди утонут и уйдут.<br><br>
+  Правило такое: <strong>подробно — один порядок действий. Обзорно — что вообще бывает. Остальное человек пробует сам, в перерывах и дома.</strong>
+</div>
+
 <footer>
-  Черновик программы ИИ-интенсива · июль 2026
+  Программа ИИ-интенсива для предпринимателей · июль 2026
 </footer>
 
 </div>
